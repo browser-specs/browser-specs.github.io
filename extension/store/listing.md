@@ -8,21 +8,21 @@ A companion for reading web specs and finding the groups and people behind them.
 **Description:**
 Browser specs companion shows all that’s known about the page you’re on.
 
-On any web spec, it shows what’s known of the spec’s maturity, versions, repository and issue tracker, tests, and the group responsible for it. For a W3C spec, that includes the editor’s draft and TR versions, and the group’s chairs, team contacts, and charter end date.
+On any web spec, it shows the spec’s type, versions, repository and issue tracker, tests, and the group responsible for it. For a W3C spec, that includes the editor’s draft and TR versions, and the group’s chairs, team contacts, and charter end date.
 
 It tells you when you’re reading a dated snapshot or an old level, and sums up the spec’s place in the web platform. And in W3C and WHATWG specs, it also shows how many other specs use each definition, and checks the spec’s links to other specs for anchors that no longer exist.
 
 A row of buttons on the card says which browser engines implement the spec, and opens its MDN articles, its Can I Use features, and its web-platform-tests results on wpt.fyi.
 
+Copy an algorithm’s steps with the numbers the spec shows for them, ready to paste into a code comment. And review a spec: select text, comment on it, and file each comment, or the whole review, as a GitHub issue.
+
 On a W3C repository on GitHub, it shows the group behind the repository and the specs it hosts. On a w3.org group page, it shows the group’s specs.
 
 Type “spec” and a space in the address bar to search specs, groups, Web IDL names, and terms.
 
-During TPAC 2026 (Dublin, 26–30 October), it shows what’s in session now and next, and when each group meets.
-
 Data comes from public sources, including browser-specs, webref, MDN, Can I Use, and wpt.fyi.
 
-Browser specs companion is a personal project. It isn’t affiliated with or endorsed by W3C.
+Browser specs companion isn’t formally affiliated with or endorsed by W3C, WHATWG, or any other standards body.
 
 **Screenshots (1280×800):** These ten in screenshots/ go to Firefox Add-ons: card-editors-draft.png, used-by-counts.png, version-radar.png, mdn-articles.png, caniuse-features.png, wpt-results.png, github-repo.png, group-page.png, side-panel.png, tpac-now-and-next.png.
 
