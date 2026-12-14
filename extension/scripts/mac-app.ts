@@ -13,35 +13,40 @@ const BUNDLE_ID = 'net.sideshowbarker.WebSpecsCompanion';
 const TEAM = 'C3DGD38MM6';
 const CATEGORY = 'public.app-category.developer-tools';
 const OUT = 'artifacts/mac';
+// The lowest macOS that the app has run on since its first version.
+const MIN_MACOS = '27.0';
 
 export type ProjectOptions = { bundleId: string; version: string; build: number };
 
-// Fixes what the packager gets wrong in the project.pbxproj it generates: the app's bundle ID, the version (it sets
-// 1.0 whatever the manifest says), and the app's category, which the App Store requires of a Mac app.
+// Fixes what the packager gets wrong in the project.xcproj it generates: the app's bundle ID, the version (it sets 1.0
+// whatever the manifest says), the app's category, which the App Store requires of a Mac app, and the lowest macOS it
+// runs on (it takes the version of the Xcode that runs it).
 export function fixProject(project: string, { bundleId, version, build }: ProjectOptions): string {
   const extensionId = `${bundleId}.Extension`;
   let apps = 0;
   let extensions = 0;
-  const fixed = project.replace(/buildSettings = \{[^}]*\};/g, (block) => {
-    const id = /PRODUCT_BUNDLE_IDENTIFIER = ([^;]+);/.exec(block)?.[1];
-    if (id === undefined) return block;
+  const fixed = project.replace(/"build-settings": \{[^}]*\}/g, (block) => {
+    const id = /"PRODUCT_BUNDLE_IDENTIFIER": "([^"]*)"/.exec(block)?.[1];
+    if (id === undefined) {
+      return block.replace(/"MACOSX_DEPLOYMENT_TARGET": "[^"]*"/, `"MACOSX_DEPLOYMENT_TARGET": "${MIN_MACOS}"`);
+    }
     if (id === extensionId) {
       extensions++;
       return block;
     }
     apps++;
     return block
-      .replace(/\n\t*INFOPLIST_KEY_LSApplicationCategoryType = [^;]+;/, '')
+      .replace(/\n *"INFOPLIST_KEY_LSApplicationCategoryType": "[^"]*",/, '')
       .replace(
-        /\n(\t*)PRODUCT_BUNDLE_IDENTIFIER = [^;]+;/,
-        `\n$1INFOPLIST_KEY_LSApplicationCategoryType = "${CATEGORY}";\n$1PRODUCT_BUNDLE_IDENTIFIER = ${bundleId};`,
+        /\n( *)"PRODUCT_BUNDLE_IDENTIFIER": "[^"]*",/,
+        `\n$1"INFOPLIST_KEY_LSApplicationCategoryType": "${CATEGORY}",\n$1"PRODUCT_BUNDLE_IDENTIFIER": "${bundleId}",`,
       );
   });
   if (extensions === 0) throw new Error(`The project has no extension with the bundle ID ${extensionId}`);
   if (apps === 0) throw new Error('The project has no app target');
   return fixed
-    .replace(/MARKETING_VERSION = [^;]+;/g, `MARKETING_VERSION = ${version};`)
-    .replace(/CURRENT_PROJECT_VERSION = [^;]+;/g, `CURRENT_PROJECT_VERSION = ${build};`);
+    .replace(/"MARKETING_VERSION": "[^"]*"/g, `"MARKETING_VERSION": "${version}"`)
+    .replace(/"CURRENT_PROJECT_VERSION": "[^"]*"/g, `"CURRENT_PROJECT_VERSION": "${build}"`);
 }
 
 const EXPORT_OPTIONS = `<?xml version="1.0" encoding="UTF-8"?>
@@ -84,8 +89,9 @@ async function main() {
     '--force', extension,
   ]);
   const project = `${OUT}/project/${NAME}/${NAME}.xcodeproj`;
-  const pbxproj = `${project}/project.pbxproj`;
-  await writeFile(pbxproj, fixProject(await readFile(pbxproj, 'utf8'), { bundleId: BUNDLE_ID, version, build }));
+  const projectFile = `${project}/project.xcproj`;
+  const fixed = fixProject(await readFile(projectFile, 'utf8'), { bundleId: BUNDLE_ID, version, build });
+  await writeFile(projectFile, fixed);
 
   const archive = `${OUT}/${NAME}.xcarchive`;
   run('xcodebuild', [
