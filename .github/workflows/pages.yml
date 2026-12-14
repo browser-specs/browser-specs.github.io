@@ -12,6 +12,9 @@ name: Pages
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'extension/**'
+      - '.github/workflows/extension.yml'
   schedule:
     - cron: '47 * * * *'
   workflow_dispatch:
