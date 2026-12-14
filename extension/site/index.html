@@ -142,6 +142,23 @@
             </ol>
             <p class="muted">Safari has no address-bar keywords or side panels for extensions, so the <kbd>spec</kbd> search and the side panel aren’t there.</p>
           </section>
+          <section class="browser" id="ladybird" aria-labelledby="ladybird-heading" hidden>
+            <h3 id="ladybird-heading">Ladybird</h3>
+<!-- if amo -->
+            <p><a class="button store" href="https://addons.mozilla.org/firefox/downloads/latest/web-specs-companion/latest.xpi">Download the .xpi</a></p>
+            <p>Ladybird installs the .xpi that Firefox Add-ons signs for Firefox. Once it’s downloaded:</p>
+            <ol>
+<!-- endif -->
+<!-- if !amo -->
+            <p>Browser specs companion is waiting for review on Firefox Add-ons. Until it’s there, Ladybird installs it from the release zip:</p>
+            <ol>
+              <li><a href="{{zip}}">Download the zip</a>.</li>
+<!-- endif -->
+              <li>Open <code>about:extensions</code>.</li>
+              <li>Click <b>Install from file…</b>, select the file you downloaded, and click <b>Add</b>.</li>
+            </ol>
+            <p class="muted">To update it, install a newer one the same way. Extensions don’t run in Ladybird’s private windows.</p>
+          </section>
         </div>
         <p class="then">Once it’s installed, pin Browser specs companion to the toolbar from the browser’s extensions menu, and click its button on any spec, W3C repo on GitHub, or w3.org group page.</p>
       </div>

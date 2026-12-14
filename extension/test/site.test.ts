@@ -156,6 +156,19 @@ describe('the site', () => {
     expect(section(after, 'safari')).toContain(values.zip);
   });
 
+  it("sends Ladybird to the signed .xpi on Firefox Add-ons, and to the zip until it's there", async () => {
+    const page = await read('site/index.html');
+    const before = section(fillTemplate(page, values, every[0]), 'ladybird');
+    const after = section(fillTemplate(page, values, every[1]), 'ladybird');
+    expect(before).toContain(values.zip);
+    expect(before).not.toContain('addons.mozilla.org');
+    expect(after).toContain(
+      '<a class="button store" href="https://addons.mozilla.org/firefox/downloads/latest/web-specs-companion/latest.xpi">',
+    );
+    expect(after).not.toContain(values.zip);
+    for (const steps of [before, after]) expect(steps).toContain('<code>about:extensions</code>');
+  });
+
   it('sends Safari to the Mac App Store, and keeps the zip for a Mac too old for the app', async () => {
     const page = await read('site/index.html');
     for (const stores of every) {
