@@ -1,0 +1,27 @@
+name: 'Extension: Attach Firefox build'
+
+# Attaches the .xpi that Firefox Add-ons (AMO) signed for an extension release, for when AMO approved the version after
+# the Extension release workflow stopped waiting.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The release tag, like extension-v1.3.0
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: extension
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: ../.github/scripts/attach-amo-xpi.sh "$TAG" 0

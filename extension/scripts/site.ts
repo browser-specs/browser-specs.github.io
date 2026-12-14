@@ -83,7 +83,9 @@ export async function probeStores(fetchUrl: Fetch = fetch): Promise<Stores> {
 async function main() {
   const pkg = JSON.parse(await readFile(root + 'package.json', 'utf8'));
   const version: string = process.env.SITE_VERSION || pkg.version;
-  const zip = `https://github.com/sideshowbarker/web-specs-companion/releases/download/v${version}/web-specs-companion-${version}.zip`;
+  const zip =
+    `https://github.com/browser-specs/browser-specs.github.io/releases/download/extension-v${version}/` +
+    `web-specs-companion-${version}.zip`;
   const fetchUrl = retrying(fetch);
   const stores = await probeStores(fetchUrl);
   console.log(`Version ${version}; Firefox Add-ons lists it: ${stores.amo}; the Chrome Web Store lists it: ${stores.cws}`);

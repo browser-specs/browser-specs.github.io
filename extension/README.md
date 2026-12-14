@@ -33,7 +33,7 @@ More: [what Safari lacks of requestIdleCallback()](screenshots/browser-support.p
 
 The [Browser specs companion website](https://browser-specs.github.io/extension/) has these steps too, with the steps for your browser first.
 
-Chrome and other Chromium-based browsers install Browser specs companion from the [Chrome Web Store](https://chromewebstore.google.com/detail/hpajpmapkffhaiggemaeajpkehfnapkm), and Safari on macOS 27 or later installs it from the [Mac App Store](https://apps.apple.com/app/id6824749953). It isn’t on Firefox Add-ons yet, so Firefox installs it from the [latest release](https://github.com/sideshowbarker/web-specs-companion/releases/latest), as Safari on an earlier macOS does. It needs Chrome or Edge 148 or later, Firefox 128 or later, or Safari 26 or later.
+Chrome and other Chromium-based browsers install Browser specs companion from the [Chrome Web Store](https://chromewebstore.google.com/detail/hpajpmapkffhaiggemaeajpkehfnapkm), and Safari on macOS 27 or later installs it from the [Mac App Store](https://apps.apple.com/app/id6824749953). Firefox installs it from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/web-specs-companion/), and Safari on an earlier macOS from the [latest release](https://github.com/browser-specs/browser-specs.github.io/releases/latest). It needs Chrome or Edge 148 or later, Firefox 128 or later, or Safari 26 or later.
 
 ### Chrome, Edge, and other Chromium-based browsers
 
@@ -41,10 +41,17 @@ Chrome and other Chromium-based browsers install Browser specs companion from th
 
 ### Firefox
 
-1. In Firefox, click `web-specs-companion-<version>.xpi` in the latest release, and allow the installation when Firefox asks.
-2. Or download the `.xpi`, open `about:addons`, click the gear button, choose **Install Add-on From File…**, and select it.
+[Add it to Firefox](https://addons.mozilla.org/firefox/addon/web-specs-companion/). Firefox Add-ons installs it, and keeps it up to date.
 
-The `.xpi` is the file Firefox Add-ons signed and serves for that version, so it stays installed after Firefox restarts, and Firefox keeps it up to date from Firefox Add-ons.
+### Ladybird
+
+Ladybird installs the `.xpi` that Firefox Add-ons signs for Firefox:
+
+1. [Download the `.xpi`](https://addons.mozilla.org/firefox/downloads/latest/web-specs-companion/latest.xpi).
+2. Open `about:extensions`.
+3. Click **Install from file…**, select the file you downloaded, and click **Add**.
+
+To update it, install a newer one the same way. Extensions don’t run in Ladybird’s private windows.
 
 ### Safari
 
@@ -76,18 +83,20 @@ Load `dist/` as an unpacked extension (chrome://extensions, Developer mode) or a
 
 ### Releasing
 
-Releases and the website run from [sideshowbarker/web-specs-companion](https://github.com/sideshowbarker/web-specs-companion), which holds the store secrets and serves the data files the extension fetches. There, bump `version` in `package.json`, commit, and push a matching tag (`v1.0.1` for version 1.0.1). The [Release workflow](https://github.com/sideshowbarker/web-specs-companion/blob/main/.github/workflows/release.yml) then:
+Bump `version` in `extension/package.json`, commit, and push a matching tag (`extension-v1.3.0` for version 1.3.0). The [Extension release workflow](../.github/workflows/extension-release.yml) then:
 
 - publishes a GitHub release with the zip and the source zip;
-- submits the version to Firefox Add-ons, and attaches the signed `.xpi` to the release once Firefox Add-ons approves it — if that takes more than an hour, run the [Attach Firefox build workflow](https://github.com/sideshowbarker/web-specs-companion/blob/main/.github/workflows/attach-firefox-build.yml) later;
+- submits the version to Firefox Add-ons, and attaches the signed `.xpi` to the release once Firefox Add-ons approves it — if that takes more than an hour, run the [Extension: Attach Firefox build workflow](../.github/workflows/extension-attach-firefox-build.yml) later;
 - uploads the zip to the Chrome Web Store, and submits it for review;
-- points the website’s download links at the release.
+- points the extension’s page at the release.
 
 That needs these repository secrets: `WEB_EXT_API_KEY` and `WEB_EXT_API_SECRET`, from the [Firefox Add-ons API key page](https://addons.mozilla.org/developers/addon/api/key/); and `CWS_EXTENSION_ID`, `CWS_PUBLISHER_ID`, `CWS_CLIENT_ID`, `CWS_CLIENT_SECRET`, and `CWS_REFRESH_TOKEN`, as [chrome-webstore-upload-keys](https://github.com/fregante/chrome-webstore-upload-keys) describes. Without the Chrome Web Store secrets, the Chrome step does nothing, and the version has to be uploaded in the Chrome Web Store developer dashboard.
 
-The Mac App Store version isn’t part of the Release workflow. On a Mac with Xcode, signed in to the developer’s Apple Account, `npm run mac-app -- --upload` builds the Mac app and uploads it to App Store Connect, to submit there, and `--build 2` (and so on) numbers a second upload of the same version. Without `--upload`, it stops at a signed archive in `artifacts/mac/`, with the app in it to try first. App Store Connect’s own Safari Web Extension Packager can’t make the Mac app: It gives the app and its extension bundle IDs that don’t match, so the export fails.
+Versions 1.2.0 and earlier were released from [sideshowbarker/web-specs-companion](https://github.com/sideshowbarker/web-specs-companion/releases), which also keeps serving the data files those versions fetch.
 
-The [Pages workflow](https://github.com/sideshowbarker/web-specs-companion/blob/main/.github/workflows/pages.yml) publishes the website from `site/` whenever it changes. It also checks the stores every hour, so the website’s install steps send people to a store as soon as it lists the extension. And every hour, it rebuilds `data/implementations.json` from the latest [browser-compat-data](https://github.com/mdn/browser-compat-data) release, `data/mdn.json` from [mdn/content](https://github.com/mdn/content), `data/caniuse.json` from the latest [caniuse-db](https://github.com/Fyrd/caniuse) and [web-features](https://github.com/web-platform-dx/web-features) releases, and `data/wpt.json` from [wpt.fyi](https://wpt.fyi/)’s latest aligned stable runs, so the extension’s browser-support, MDN, Can I Use, and test-results data stay current.
+The Mac App Store version isn’t part of the Extension release workflow. On a Mac with Xcode, signed in to the developer’s Apple Account, `npm run mac-app -- --upload`, run in `extension/`, builds the Mac app and uploads it to App Store Connect, to submit there, and `--build 2` (and so on) numbers a second upload of the same version. Without `--upload`, it stops at a signed archive in `artifacts/mac/`, with the app in it to try first. App Store Connect’s own Safari Web Extension Packager can’t make the Mac app: It gives the app and its extension bundle IDs that don’t match, so the export fails.
+
+The site’s [Pages workflow](../.github/workflows/pages.yml) publishes the extension’s page from `site/` to [browser-specs.github.io/extension/](https://browser-specs.github.io/extension/). It also checks the stores every hour, so the page’s install steps send people to a store as soon as it lists the extension. And every hour, it rebuilds `data/implementations.json` from the latest [browser-compat-data](https://github.com/mdn/browser-compat-data) release, `data/mdn.json` from [mdn/content](https://github.com/mdn/content), `data/caniuse.json` from the latest [caniuse-db](https://github.com/Fyrd/caniuse) and [web-features](https://github.com/web-platform-dx/web-features) releases, and `data/wpt.json` from [wpt.fyi](https://wpt.fyi/)’s latest aligned stable runs, and serves them under /extension/data/, so the extension’s browser-support, MDN, Can I Use, and test-results data stay current.
 
 ## Built on the WebExtensions spec
 

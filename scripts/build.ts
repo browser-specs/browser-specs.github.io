@@ -155,7 +155,7 @@ async function main() {
   const out = root + '_site';
   await rm(out, { recursive: true, force: true });
   const fetchUrl = retrying(fetch);
-  const sources = await fetchSources(fetchUrl);
+  const sources = await fetchSources(fetchUrl, process.env.WSC_DATA_DIR);
   const shortnames = rowShortnames(sources.specs);
   const extracts = await fetchExtracts(fetchUrl, sources.webref, shortnames);
   const files = [...extracts.values()].reduce((n, e) => n + Object.keys(e).length, 0);
