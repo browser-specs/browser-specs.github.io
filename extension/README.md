@@ -31,7 +31,7 @@ More: [what Safari lacks of requestIdleCallback()](screenshots/browser-support.p
 
 ## Install
 
-The [Browser specs companion website](https://sideshowbarker.net/web-specs-companion/) has these steps too, with the steps for your browser first.
+The [Browser specs companion website](https://browser-specs.github.io/extension/) has these steps too, with the steps for your browser first.
 
 Chrome and other Chromium-based browsers install Browser specs companion from the [Chrome Web Store](https://chromewebstore.google.com/detail/hpajpmapkffhaiggemaeajpkehfnapkm), and Safari on macOS 27 or later installs it from the [Mac App Store](https://apps.apple.com/app/id6824749953). It isn’t on Firefox Add-ons yet, so Firefox installs it from the [latest release](https://github.com/sideshowbarker/web-specs-companion/releases/latest), as Safari on an earlier macOS does. It needs Chrome or Edge 148 or later, Firefox 128 or later, or Safari 26 or later.
 
