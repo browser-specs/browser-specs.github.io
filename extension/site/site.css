@@ -57,8 +57,6 @@ h1 { font-size: clamp(1.7rem, 1.1rem + 2vw, 2.4rem); line-height: 1.15; margin: 
 .shot { display: block; border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); }
 .hero .shot { border-color: rgb(255 255 255 / 0.25); }
 
-.tpac { background: var(--bg-alt); border-bottom: 1px solid var(--line); }
-.tpac p { margin: 0 auto; padding-block: 14px; }
 
 .block { padding: 56px 0; }
 h2 { font-size: 1.7rem; line-height: 1.2; margin: 0 0 24px; }

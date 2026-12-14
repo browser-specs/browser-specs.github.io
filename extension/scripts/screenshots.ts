@@ -13,10 +13,6 @@ import { URLS } from '../src/data/urls.ts';
 
 const chromePath = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
-// The TPAC section's Now and Next lists fill only while the meetings run, so the TPAC shot runs the extension on a
-// clock that starts on breakout day, Wednesday 28 October 2026, at 11:15 Dublin time (GMT).
-const TPAC_MOMENT = Date.UTC(2026, 9, 28, 11, 15);
-
 const work = await mkdtemp(join(tmpdir(), 'wsc-shots-'));
 const raw = join(work, 'raw');
 await mkdir(raw);
@@ -302,28 +298,8 @@ try {
     await b.close();
   }
 
-  // TPAC Now and Next in the side panel, beside the TPAC 2026 page, during breakout day.
-  const t = await launch('profile-tpac', TPAC_MOMENT);
-  try {
-    await t.go('https://www.w3.org/news-events/tpac/2026/');
-    const { panel, width } = await t.openSidePanel();
-    const shown = await t.evaluate(panel, 'new Date().toISOString()');
-    if (Math.abs(Date.parse(shown) - TPAC_MOMENT) > 10 * 60_000) throw new Error(`the panel's clock reads ${shown}`);
-    await t.waitFor(panel, `!!document.querySelector('.tpac')`);
-    await t.evaluate(panel, `(() => {
-      const s = document.querySelector('.tpac');
-      if (s.getBoundingClientRect().top > innerHeight * 0.4) s.scrollIntoView({ block: 'start' });
-    })()`);
-    await sleep(500);
-    await t.capture(t.tab, 'tpac-page');
-    await t.capture(panel, 'tpac-panel');
-    panelBeside('tpac-page.png', 'tpac-panel.png', width, 'tpac-now-and-next.png');
-  } finally {
-    await t.close();
-  }
-
   for (const name of ['card-editors-draft', 'used-by-counts', 'version-radar', 'github-repo', 'group-page',
-    'browser-support', 'mdn-articles', 'caniuse-features', 'wpt-results', 'side-panel', 'tpac-now-and-next']) {
+    'browser-support', 'mdn-articles', 'caniuse-features', 'wpt-results', 'side-panel']) {
     execFileSync('pngquant', ['--quality', '85-98', '--speed', '1', '--strip', '--force', '--output',
       `screenshots/${name}.png`, join(work, `${name}.png`)], { stdio: 'inherit' });
     console.log(`screenshots/${name}.png`);

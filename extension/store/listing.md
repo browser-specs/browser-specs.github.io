@@ -24,9 +24,9 @@ Data comes from public sources, including browser-specs, webref, MDN, Can I Use,
 
 Browser specs companion isn’t formally affiliated with or endorsed by W3C, WHATWG, or any other standards body.
 
-**Screenshots (1280×800):** These ten in screenshots/ go to Firefox Add-ons: card-editors-draft.png, used-by-counts.png, version-radar.png, mdn-articles.png, caniuse-features.png, wpt-results.png, github-repo.png, group-page.png, side-panel.png, tpac-now-and-next.png.
+**Screenshots (1280×800):** These nine in screenshots/ go to Firefox Add-ons: card-editors-draft.png, used-by-counts.png, version-radar.png, mdn-articles.png, caniuse-features.png, wpt-results.png, github-repo.png, group-page.png, side-panel.png.
 
-**Chrome Web Store screenshots (at most five):** card-editors-draft.png, version-radar.png, caniuse-features.png, side-panel.png, tpac-now-and-next.png.
+**Chrome Web Store screenshots (at most five):** card-editors-draft.png, version-radar.png, caniuse-features.png, side-panel.png.
 
 **Chrome Web Store icon (128×128):** static/icons/128.png.
 
