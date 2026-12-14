@@ -172,6 +172,7 @@ export function App({ load = loadRows, now = Date.now() }: { load?: () => Promis
     <>
       <header>
         <h1>Browser specs</h1>
+        <a href="extension/">Get the extension</a>
       </header>
       <main>{body}</main>
       <Footer sources={file?.sources} />

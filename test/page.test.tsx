@@ -54,6 +54,13 @@ describe('the page', () => {
     expect(filter().getAttribute('placeholder')).toBe('Filter specs\u2026');
   });
 
+  it('links to the extension from its header', () => {
+    render(<App load={loaded} now={NOW} />);
+    const link = screen.getByRole('link', { name: 'Get the extension' });
+    expect(link.getAttribute('href')).toBe('extension/');
+    expect(link.closest('header')).toBeTruthy();
+  });
+
   it('turns a chip on, and records it in the URL', async () => {
     render(<App load={loaded} now={NOW} />);
     await screen.findByRole('table');

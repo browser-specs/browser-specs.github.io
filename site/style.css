@@ -87,6 +87,7 @@ a:hover { text-decoration: underline; }
 .muted { color: var(--muted); }
 
 #page { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
 header h1 { font-size: 1.45rem; font-weight: 650; margin: 20px 0 8px; }
 .loading, .noscript, .empty, .error { padding: 40px 0; text-align: center; }
 .empty p, .error p { margin: 0 0 12px; }
