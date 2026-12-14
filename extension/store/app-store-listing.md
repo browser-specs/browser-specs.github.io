@@ -4,7 +4,7 @@ The Mac app that npm run mac-app builds and uploads, as the README’s Releasing
 
 App Store Connect spreads the listing over several pages. Each section below is one of them, in the order of the app’s sidebar, and has the fields in the order the page shows them.
 
-## macOS App Version 1.1.0
+## macOS App Version 1.2.0
 
 The version under macOS App, at the top of the sidebar, while it’s in Prepare for Submission.
 
@@ -12,19 +12,24 @@ The version under macOS App, at the top of the sidebar, while it’s in Prepare 
 
 **Screenshots (16:10, 1 to 10):** These five, at 2880×1800 and taken in Safari, in this order: store/app-store-screenshots/card-editors-draft.png, version-radar.png, used-by-counts.png, caniuse-features.png, github-repo.png.
 
-**Promotional text (170 characters max):**
-During TPAC 2026 (Dublin, 26–30 October), it shows what’s in session now and next, and when each group meets.
+**What’s New in This Version:**
+Copy an algorithm’s steps with the numbers the spec shows for them, ready to paste into a code comment. Review a spec: comment on selected text, and file each comment, or the whole review, as a GitHub issue. On spec pages, the header now shows the group and the abstract, without W3C logos. And a new name and icon: Browser specs companion.
 
-App Store Connect lets the promotional text change at any time, while the description changes only with a new version. So TPAC goes here, and comes out once TPAC is over.
+**Promotional text (170 characters max):**
+Copy a spec’s steps with their numbers, and review a spec: comment on its text, and file the comments as GitHub issues.
+
+App Store Connect lets the promotional text change at any time, while the description changes only with a new version. So news that’s over in weeks, such as an event the app shows the schedule of, goes here.
 
 **Description (4,000 characters max):**
 Browser specs companion shows all that’s known about the page you’re on.
 
-On any web spec, it shows what’s known of the spec’s maturity, versions, repository and issue tracker, tests, and the group responsible for it. For a W3C spec, that includes the editor’s draft and TR versions, and the group’s chairs, team contacts, and charter end date.
+On any web spec, it shows the spec’s type, versions, repository and issue tracker, tests, and the group responsible for it. For a W3C spec, that includes the editor’s draft and TR versions, and the group’s chairs, team contacts, and charter end date.
 
 It tells you when you’re reading a dated snapshot or an old level, and sums up the spec’s place in the web platform. And in W3C and WHATWG specs, it also shows how many other specs use each definition, and checks the spec’s links to other specs for anchors that no longer exist.
 
 A row of buttons on the card says which browser engines implement the spec, and opens its MDN articles, its Can I Use features, and its web-platform-tests results on wpt.fyi.
+
+Copy an algorithm’s steps with the numbers the spec shows for them, ready to paste into a code comment. And review a spec: select text, comment on it, and file each comment, or the whole review, as a GitHub issue.
 
 On a W3C repository on GitHub, it shows the group behind the repository and the specs it hosts. On a w3.org group page, it shows the group’s specs.
 
@@ -32,7 +37,7 @@ After you install it, turn it on in Safari’s Settings, under Extensions, and a
 
 Data comes from public sources, including browser-specs, webref, MDN, Can I Use, and wpt.fyi.
 
-Browser specs companion is a personal project. It isn’t affiliated with or endorsed by W3C.
+Browser specs companion isn’t formally affiliated with or endorsed by W3C, WHATWG, or any other standards body.
 
 **Keywords (100 characters max):**
 specification,standards,web platform,Web IDL,browser support,developer,reference,interop,tests,spec
@@ -43,7 +48,7 @@ Apple already indexes the words in the app’s name, so the keywords don’t rep
 
 **Marketing URL:** https://browser-specs.github.io/extension/
 
-**Version:** 1.1.0, to match the build, which takes its version from the manifest.
+**Version:** 1.2.0, to match the build, which takes its version from the manifest.
 
 **Copyright:** 2026 and the developer’s legal name.
 
