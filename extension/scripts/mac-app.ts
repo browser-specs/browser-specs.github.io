@@ -20,7 +20,8 @@ export type ProjectOptions = { bundleId: string; version: string; build: number 
 
 // Fixes what the packager gets wrong in the project.xcproj it generates: the app's bundle ID, the version (it sets 1.0
 // whatever the manifest says), the app's category, which the App Store requires of a Mac app, and the lowest macOS it
-// runs on (it takes the version of the Xcode that runs it).
+// runs on (it takes the version of the Xcode that runs it). And it declares that the app uses only exempt encryption
+// (the system's HTTPS), so App Store Connect doesn't hold each upload for the export-compliance questions.
 export function fixProject(project: string, { bundleId, version, build }: ProjectOptions): string {
   const extensionId = `${bundleId}.Extension`;
   let apps = 0;
@@ -36,10 +37,12 @@ export function fixProject(project: string, { bundleId, version, build }: Projec
     }
     apps++;
     return block
-      .replace(/\n *"INFOPLIST_KEY_LSApplicationCategoryType": "[^"]*",/, '')
+      .replace(/\n *"INFOPLIST_KEY_(ITSAppUsesNonExemptEncryption|LSApplicationCategoryType)": "[^"]*",/g, '')
       .replace(
         /\n( *)"PRODUCT_BUNDLE_IDENTIFIER": "[^"]*",/,
-        `\n$1"INFOPLIST_KEY_LSApplicationCategoryType": "${CATEGORY}",\n$1"PRODUCT_BUNDLE_IDENTIFIER": "${bundleId}",`,
+        `\n$1"INFOPLIST_KEY_ITSAppUsesNonExemptEncryption": "NO",` +
+          `\n$1"INFOPLIST_KEY_LSApplicationCategoryType": "${CATEGORY}",` +
+          `\n$1"PRODUCT_BUNDLE_IDENTIFIER": "${bundleId}",`,
       );
   });
   if (extensions === 0) throw new Error(`The project has no extension with the bundle ID ${extensionId}`);

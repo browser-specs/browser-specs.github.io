@@ -38,6 +38,15 @@ describe('fixProject', () => {
     ]);
   });
 
+  it("declares that the app uses no encryption beyond the exempt kind, so uploads skip the export questions", () => {
+    const blocks = fixProject(generated, options).split('"build-settings": {').slice(1);
+    expect(blocks.map((block) => values(block, 'INFOPLIST_KEY_ITSAppUsesNonExemptEncryption')[0])).toEqual([
+      'NO',
+      undefined,
+      undefined,
+    ]);
+  });
+
   it('lets the app run on macOS 27.0, rather than only the version that built it', () => {
     expect(values(generated, 'MACOSX_DEPLOYMENT_TARGET')).toEqual(['12.0', '27.2']);
     expect(values(fixProject(generated, options), 'MACOSX_DEPLOYMENT_TARGET')).toEqual(['12.0', '27.0']);
