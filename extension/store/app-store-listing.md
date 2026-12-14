@@ -39,9 +39,9 @@ specification,standards,web platform,Web IDL,browser support,developer,reference
 
 Apple already indexes the words in the app’s name, so the keywords don’t repeat them. And guideline 2.3.7 rules out trademarked terms, so there are no organization or product names.
 
-**Support URL:** https://github.com/sideshowbarker/web-specs-companion/issues
+**Support URL:** https://github.com/browser-specs/browser-specs.github.io/issues
 
-**Marketing URL:** https://sideshowbarker.net/web-specs-companion/
+**Marketing URL:** https://browser-specs.github.io/extension/
 
 **Version:** 1.1.0, to match the build, which takes its version from the manifest.
 
@@ -75,7 +75,7 @@ Under General.
 
 Under Trust & Safety.
 
-**Privacy Policy URL:** https://sideshowbarker.net/web-specs-companion/privacy/
+**Privacy Policy URL:** https://browser-specs.github.io/extension/privacy/
 
 **Data collection:** No: The app collects no data, as privacy.md says, so its product page shows Data Not Collected.
 

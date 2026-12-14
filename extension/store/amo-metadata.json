@@ -11,13 +11,13 @@
     ]
   },
   "homepage": {
-    "en-US": "https://sideshowbarker.net/web-specs-companion/"
+    "en-US": "https://browser-specs.github.io/extension/"
   },
   "support_url": {
-    "en-US": "https://github.com/sideshowbarker/web-specs-companion/issues"
+    "en-US": "https://github.com/browser-specs/browser-specs.github.io/issues"
   },
   "version": {
     "license": "Apache-2.0",
-    "approval_notes": "The attached source zip builds this version with Node 24 or later: npm ci && npm run build, which writes dist/. The scripts in dist/ are esbuild bundles of src/, unminified, and the JSON files in dist/data/ are snapshots of public data that npm run snapshot regenerates. Source: https://github.com/sideshowbarker/web-specs-companion"
+    "approval_notes": "The attached source zip builds this version with Node 24 or later: npm ci && npm run build, which writes dist/. The scripts in dist/ are esbuild bundles of src/, unminified, and the JSON files in dist/data/ are snapshots of public data that npm run snapshot regenerates. Source: https://github.com/browser-specs/browser-specs.github.io/tree/main/extension"
   }
 }

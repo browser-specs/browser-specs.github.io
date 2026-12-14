@@ -34,9 +34,9 @@ Browser specs companion is a personal project. It isn’t affiliated with or end
 
 **Small promo tile (440×280, Chrome):** store/promo-tile-440x280.png.
 
-**Privacy policy URL:** https://github.com/sideshowbarker/web-specs-companion/blob/main/store/privacy.md
+**Privacy policy URL:** https://browser-specs.github.io/extension/privacy/
 
-**Homepage and support:** https://github.com/sideshowbarker/web-specs-companion and https://github.com/sideshowbarker/web-specs-companion/issues
+**Homepage and support:** https://browser-specs.github.io/extension/ and https://github.com/browser-specs/browser-specs.github.io/issues
 
 **Category:** Developer Tools (Chrome) / Web Development (Firefox)
 
