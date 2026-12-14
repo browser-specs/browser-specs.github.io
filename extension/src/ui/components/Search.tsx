@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import type { SearchItem } from '../../logic/search.ts';
 import { open, send } from '../api.ts';
+import { A } from './A.tsx';
 
 export function Search() {
   const [q, setQ] = useState('');
@@ -24,7 +25,10 @@ export function Search() {
 
   return (
     <div class="search" role="search">
-      <label for="q">Search web specs</label>
+      <div class="search-head">
+        <label for="q">Search web specs</label>
+        <A href="https://browser-specs.github.io/">Browse web specs</A>
+      </div>
       <input
         id="q"
         type="search"

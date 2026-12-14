@@ -726,6 +726,14 @@ describe('the popup with no page to show', () => {
     render(<Search />);
     expect(screen.getByLabelText('Search web specs')).toBeTruthy();
   });
+
+  it('links to the Browser specs site beside its search box', () => {
+    render(<Search />);
+    const link = screen.getByRole('link', { name: 'Browse web specs' });
+    expect(link.getAttribute('href')).toBe('https://browser-specs.github.io/');
+    fireEvent.click(link);
+    expect(open).toHaveBeenCalledWith('https://browser-specs.github.io/', expect.anything());
+  });
 });
 
 describe('Review', () => {

@@ -145,6 +145,7 @@ ul { margin: 0; padding-inline-start: 18px; }
 .ciu-swatch { display: inline-block; width: 12px; height: 8px; border-radius: 2px; }
 .search { display: grid; gap: 4px; }
 .search label { font-weight: 600; }
+.search-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .search input { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--fg); }
 .results { list-style: none; padding: 0; display: grid; gap: 4px; }
 details summary { cursor: pointer; }
