@@ -7,14 +7,21 @@ name: Pages
 # hourly builds, which asks for it with trigger=wsc, and on an hourly schedule too, since GitHub skips scheduled runs at
 # times. A run that Web Specs Companion or the schedule started deploys only when the data has changed. GitHub turns off
 # a public repo's workflows after 60 days with no activity in the repo, and nothing commits to this one on its own, so
-# each of those runs turns the workflow back on.
+# each of those runs turns the workflow back on. Each run also builds the extension's page into /extension/, for its
+# latest release in sideshowbarker/web-specs-companion, without the data files that repo's site still serves.
 
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - 'extension/**'
-      - '.github/workflows/extension.yml'
+    paths:
+      - '**'
+      - '!extension/**'
+      - 'extension/site/**'
+      - 'extension/screenshots/**'
+      - 'extension/static/icons/**'
+      - 'extension/store/privacy.md'
+      - 'extension/scripts/site.ts'
+      - '!.github/workflows/extension.yml'
   schedule:
     - cron: '47 * * * *'
   workflow_dispatch:
@@ -44,12 +51,24 @@ jobs:
         with:
           node-version: 24
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            extension/package-lock.json
       - run: npm ci
       - run: npm test
       # The token lets the build read the spec repos' contributors, to find the editors' GitHub accounts.
       - run: npm run build
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      - name: Build the extension's page
+        working-directory: extension
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          npm ci
+          tag=$(gh release list --repo sideshowbarker/web-specs-companion --json tagName,isLatest --jq '.[] | select(.isLatest) | .tagName')
+          SITE_VERSION=${tag#v} npm run site -- --no-data
+          cp -R _site ../_site/extension
       - name: Compare the site with the deployed one
         id: compare
         env:
@@ -62,7 +81,8 @@ jobs:
             && same data/specs.json 'del(.sources.built)' \
             && same data/panels/missing.json . && same data/panels/mdn.json . \
             && same data/panels/caniuse.json . && same data/panels/wpt.json . \
-            && same data/panels/footprint.json . && same data/panels/spec.json .; then
+            && same data/panels/footprint.json . && same data/panels/spec.json . \
+            && cmp -s <(curl -fsS "$site/extension/") _site/extension/index.html; then
             echo "deploy=false" >> "$GITHUB_OUTPUT"
           else
             echo "deploy=true" >> "$GITHUB_OUTPUT"

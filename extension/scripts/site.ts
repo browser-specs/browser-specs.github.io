@@ -1,6 +1,7 @@
 // Builds the GitHub Pages site into _site/: the pages in site/, the screenshots, the icon, a privacy page made from
-// store/privacy.md, and the browser-support, MDN, Can I Use, and test-results files the extension fetches. The site's
-// install steps depend on the release they link to, and on which stores list the extension, so the build asks both.
+// store/privacy.md, and, without --no-data, the browser-support, MDN, Can I Use, and test-results files the extension
+// fetches. The site's install steps depend on the release they link to, and on which stores list the extension, so the
+// build asks both.
 import { marked } from 'marked';
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { setTimeout as sleep } from 'node:timers/promises';
@@ -86,18 +87,16 @@ async function main() {
   const fetchUrl = retrying(fetch);
   const stores = await probeStores(fetchUrl);
   console.log(`Version ${version}; Firefox Add-ons lists it: ${stores.amo}; the Chrome Web Store lists it: ${stores.cws}`);
-  const inputs = await fetchBuildInputs(fetchUrl);
-  const implementations = implementationsText(inputs);
-  const mdn = await buildMdnFile(inputs);
-  const caniuse = await buildCaniuseFile(inputs, fetchUrl);
-  const wpt = await buildWptFile(inputs, fetchUrl);
   await rm(out, { recursive: true, force: true });
   await mkdir(out + 'privacy', { recursive: true });
-  await mkdir(out + 'data');
-  await writeFile(out + 'data/implementations.json', implementations);
-  await writeFile(out + 'data/mdn.json', mdn.text);
-  await writeFile(out + 'data/caniuse.json', caniuse.text);
-  await writeFile(out + 'data/wpt.json', wpt.text);
+  if (!process.argv.includes('--no-data')) {
+    const inputs = await fetchBuildInputs(fetchUrl);
+    await mkdir(out + 'data');
+    await writeFile(out + 'data/implementations.json', implementationsText(inputs));
+    await writeFile(out + 'data/mdn.json', (await buildMdnFile(inputs)).text);
+    await writeFile(out + 'data/caniuse.json', (await buildCaniuseFile(inputs, fetchUrl)).text);
+    await writeFile(out + 'data/wpt.json', (await buildWptFile(inputs, fetchUrl)).text);
+  }
   const index = await readFile(root + 'site/index.html', 'utf8');
   await writeFile(out + 'index.html', fillTemplate(index, { version, zip }, stores));
   const privacy = await readFile(root + 'site/privacy.html', 'utf8');
